@@ -1,11 +1,10 @@
 import fs from 'fs';
 import path from 'path';
+import type { NextApiRequest, NextApiResponse } from "next";
 
-// Caminho absoluto para o arquivo de dados
 const filePath = path.join(process.cwd(), 'src', 'pages', 'api', 'bd.json');
 
-export default function handler(req, res) {
-    // --- OPERAÇÃO DE LEITURA ---
+export default function handler(_req: NextApiRequest, res: NextApiResponse) {
     const jsonData = fs.readFileSync(filePath, 'utf-8');
     const data = JSON.parse(jsonData);
 

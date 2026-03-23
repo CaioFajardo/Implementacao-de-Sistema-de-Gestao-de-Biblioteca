@@ -1,11 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 import { v4 as uuidv4 } from 'uuid';
+import type { NextApiRequest, NextApiResponse } from "next";
 
-// Caminho absoluto para o arquivo de dados
 const filePath = path.join(process.cwd(), 'src', 'pages', 'api', 'bd.json');
 
-export default function handler(req, res) {
+export default function handler(req: NextApiRequest, res: NextApiResponse) {
     const jsonData = fs.readFileSync(filePath, 'utf-8');
     const parsed = JSON.parse(jsonData);
     const usuarios = parsed.usuarios || [];
@@ -16,8 +16,7 @@ export default function handler(req, res) {
         return res.status(400).json({ mensagem: 'Nome, email e telefone são obrigatórios.' });
     }
 
-    // verificar se o email já existe
-    if (usuarios.some((user) => user.email === email)) {
+    if (usuarios.some((user: any) => user.email === email)) {
         return res.status(400).json({ mensagem: 'Usuário já cadastrado com este e-mail!' });
     }
 
